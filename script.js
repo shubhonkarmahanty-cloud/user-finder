@@ -80,11 +80,25 @@ function showUsers(arr) {
 showUsers(users);
 
 let inp = document.querySelector(".inp");
+let cards = document.querySelector(".cards");
+
 inp.addEventListener("input", function () {
-  let newUsers = users.filter((user) => {
-    return user.name.startsWith(inp.value);
+
+  let searchValue = inp.value.toLowerCase().trim();
+
+  let newUsers = users.filter(function (user) {
+    return user.name.toLowerCase().startsWith(searchValue);
   });
 
-  document.querySelector(".cards").innerHTML = "";
-  showUsers(newUsers);
+  cards.innerHTML = "";
+
+  if (newUsers.length === 0) {
+    cards.innerHTML = `
+      <h2 style="color: white; font-size: 30px;">
+        User not found
+      </h2>
+    `;
+  } else {
+    showUsers(newUsers);
+  }
 });
